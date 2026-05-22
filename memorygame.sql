@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 14-Maio-2026 às 23:55
+-- Tempo de geração: 22-Maio-2026 às 02:17
 -- Versão do servidor: 10.4.32-MariaDB
 -- versão do PHP: 8.0.30
 
@@ -41,8 +41,8 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`Id`, `nome`, `email`, `senha`, `tipo`, `score`) VALUES
-(1, 'Miller Gil', 'gilmiller5911@gmail.com', '123456', 'admin', 15),
-(3, 'Nilton Santana', 'newtondyor92@gmail.com', 'niltonsantana12', 'admin', NULL);
+(1, 'Miller Gil', 'gilmiller5911@gmail.com', '123456', 'admin', 0),
+(3, 'Nilton Santana', 'newtondyor92@gmail.com', 'niltonsantana12', 'admin', 0);
 
 --
 -- Índices para tabelas despejadas
@@ -62,7 +62,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT de tabela `user`
 --
 ALTER TABLE `user`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

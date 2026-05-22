@@ -1,10 +1,32 @@
-const simbolos = 
+const simbolosL1 = 
 [
     "🍎","🍌","🍇","🍓",
     "🍎","🍌","🍇","🍓"
 ];
+const simbolosL2 =
+[
+    "🍎","🍌","🍇","🍓",
+    "🍎","🍌","🍇","🍓",
+    "😊","🚀","🛸","🍰",
+    "😊","🚀","🛸","🍰"
+]
+let simbolos;
+
+
+let level = 1;
+
+switch(level)
+{
+    case 1:
+        simbolos = simbolosL1;
+        break;
+    case 2:
+        simbolos = simbolosL2;
+        break;
+}
 
 let cartas = embaralhar(simbolos);
+
 
 const tabuleiro = document.getElementById("tabuleiro");
 
@@ -84,7 +106,7 @@ function bloquear()
     bloqueado = true;
 }
 
-function resetar()
+function resetar()//Só reseta as cartas irmão, num vou trocar mais o nome, Yha?
 {
     [primeiraCarta, segundaCarta] = [null, null];
 
@@ -97,7 +119,8 @@ function verificar()
 
     if(encontradas.length === cartas.length)
     {
-        alert("Você venceu");
+        alert("Você venceu pronto para o proximo Nível?");
+        level++;
 
         salvar();
     }
@@ -105,11 +128,27 @@ function verificar()
 
 function embaralhar(array)
 {
-    return array.sort(() => Math.random() - 0.5);
+    //return array.sort(() => Math.random() - 0.5);
+    for (let i = array.length -1; i > 0; i--)
+    {
+        const j = Math.floor(Math.random() * (i+1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
 }
 
 function reiniciar()
 {
+    switch(level)
+    {
+        case 1:
+            simbolos = simbolosL1;
+            break;
+        case 2:
+            simbolos = simbolosL2;
+            break;
+    }
+
     cartas = embaralhar(simbolos);
 
     tentativas = 0;
